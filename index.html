@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="อัปโหลดรูปภาพ จัดเรียง และสร้าง PDF — chokchai-rian" />
+  <title>อัปโหลดรูป · Image Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow-1" aria-hidden="true"></div>
+  <div class="glow glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <div>
+        <h1>Image Studio</h1>
+        <p class="tagline">อัปโหลด · จัดเรียง · ส่งออก PDF</p>
+      </div>
+    </div>
+    <a class="gh-link" href="https://github.com/chokchai-rian/chokchai-rian.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </header>
+
+  <main class="layout">
+    <section class="card hero-card">
+      <h2 class="section-title">วางรูปที่นี่</h2>
+      <p class="hint">ลากแล้วปล่อย หรือคลิกเลือกไฟล์ — JPG · PNG · WebP · GIF</p>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="พื้นที่วางไฟล์รูปภาพ">
+        <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden />
+        <div class="dropzone-inner">
+          <span class="drop-icon" aria-hidden="true">⬆</span>
+          <span class="drop-text">เลือกหรือวางรูปภาพ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card settings-card">
+      <h2 class="section-title">ตั้งค่า PDF</h2>
+      <div class="settings-grid">
+        <label class="field">
+          <span class="field-label">ขนาดกระดาษ</span>
+          <select id="page-size">
+            <option value="a4">A4</option>
+            <option value="letter">Letter</option>
+            <option value="legal">Legal</option>
+            <option value="a3">A3</option>
+            <option value="a5">A5</option>
+            <option value="fit">พอดีรูป</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">แนวกระดาษ</span>
+          <select id="orientation">
+            <option value="auto">อัตโนมัติ</option>
+            <option value="portrait">แนวตั้ง</option>
+            <option value="landscape">แนวนอน</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">ระยะขอบ (มม.)</span>
+          <input id="margin-mm" type="number" min="0" max="50" value="12" step="1" />
+        </label>
+        <label class="field">
+          <span class="field-label">คุณภาพ JPEG</span>
+          <select id="quality">
+            <option value="0.95">สูง · 95%</option>
+            <option value="0.85" selected>มาตรฐาน · 85%</option>
+            <option value="0.7">กะทัดรัด · 70%</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card pages-card">
+      <div class="pages-head">
+        <h2 class="section-title">หน้าเอกสาร</h2>
+        <button type="button" id="btn-clear" class="btn btn-ghost" disabled>ล้างทั้งหมด</button>
+      </div>
+      <p class="hint subtle">ลากการ์ดเพื่อเรียงลำดับ · ชี้ที่รูปเพื่อลบ</p>
+      <div id="thumbs" class="thumbs" aria-live="polite"></div>
+      <p id="empty-state" class="empty">ยังไม่มีรูป — เริ่มจากการอัปโหลดด้านบน</p>
+      <div class="actions">
+        <button type="button" id="btn-pdf" class="btn btn-primary" disabled>
+          สร้าง PDF
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>chokchai-rian.github.io</span>
+    <span class="dot">·</span>
+    <span>ทำงานบนเบราว์เซอร์ ไม่อัปโหลดไปเซิร์ฟเวอร์</span>
+  </footer>
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
